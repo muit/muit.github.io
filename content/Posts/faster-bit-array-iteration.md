@@ -15,7 +15,7 @@ It is a fun challenge! (Just like it is also a great distraction from what I sho
 
 # How to benchmark it
 
-So I measured it. Each benchmark runs a million entries, with progressive density from 0 to 100% (meaning N% of the bits are set to true randomly). Also, callbacks are prevented from being optimized of vectorized by the compiler to make it more fair.
+So I measured it. Each benchmark runs a million entries, with progressive density from 0 to 100% (meaning N% of the bits are set to true randomly). Also, callbacks are prevented from being optimized or vectorized by the compiler to make it more fair.
 
 I first ran benchmarks this way for `BitArray::FindNext`, `std::vector<bool>` and `TArray<bool>` (to compare performance against 1byte per bool):
 
@@ -211,6 +211,8 @@ inline i32 DecodeChunkPacked(u64 chunk, u8* out)
 
 ### Unpack with SIMD
 
+AVX2 unpack function:
+
 ````cpp
 #if P_SIMD_X64_AVX2_NATIVE
 P_SIMD_X64_AVX2_TARGET inline i32 DecodeChunkAVX2(u64 chunk, i32 base, i32* out)
@@ -331,8 +333,9 @@ For `ForEach` the decoder is a small part of the cost, so SIMD does not change m
 |**ForEachTrue (AVX2)**|30.50x|9.23x|16.01x|18.95x|16.36x|450.80x|
 |**ForEachFalse (None)**|260.13x|9.74x|13.53x|10.51x|5.74x|25.02x|
 |**ForEachFalse (AVX2)**|259.54x|16.59x|18.90x|15.45x|8.86x|25.13x|
-|At every mixed density the visitors are **6-20x** faster than the API they replace, **~30x** when everything is set, and **~400x** when there is nothing to visit.|||||||
-|A *byte-per-value* array stays at **1.7-2.1x**, so the win comes from walking the words once and skipping what you don't need, not from packing bits.|||||||
+
+At every mixed density the visitors are **6-20x** faster than the API they replace, **~30x** when everything is set, and **~400x** when there is nothing to visit.
+A *byte-per-value* array stays at **1.7-2.1x**, so the win comes from walking the words once and skipping what you don't need, not from packing bits.
 
 Consider having a look at *Pipe*.
 It would be incredibly helpful to get your ideas, feedback and/or contributions!

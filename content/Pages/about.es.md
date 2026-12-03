@@ -1,6 +1,6 @@
 ---
 title: Sobre mí
-date: 2021-03-28
+date: 2026-12-03
 aliases:
 - about-me
 - contact
@@ -10,12 +10,12 @@ author:
 
 Hola!
 
-Soy Miguel, también conocido como muit.<br>
+Soy Miguel, también conocido como Muit.<br>
 Programador de videojuegos y actor de doblaje.
 
 La mayoría de mi trabajo en videojuegos se centra en el diseño e implementación de sistemas de juego y herramientas en C++. Si te gusta programar, echale un ojo a mis [posts](/posts)!
 
-Muchos de mis proyectos son open-source y puedes encontrarlos en [Piperift](https://github.com/piperift). Actualmente trabajo para CI Games, previamente en Ubisoft Estocolmo, EA DICE y Splash Damage.
+Muchos de mis proyectos son open-source y puedes encontrarlos en [Piperift](https://piperift.com). Previamente trabajé en empresas como Raw Power Games, CI Games, Ubisoft Estocolmo, EA DICE o Splash Damage.
 
-Si quieres hablar mandame un email!<br>
+Si quieres hablar mandame un email!  
 [muit@piperift.com](mailto:muit@piperift.com)
