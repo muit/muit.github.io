@@ -8,6 +8,15 @@
     min-width: 400px;
     max-width: 100%;
 
+    @media #{$media-size-phone} {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+    }
+
     th,
     td {
       padding: 12px 15px;

@@ -4,6 +4,7 @@
 .posts {
   width: 100%;
   max-width: $max-width;
+  min-width: 0;
   text-align: left;
   padding: 20px;
   margin: 20px auto;

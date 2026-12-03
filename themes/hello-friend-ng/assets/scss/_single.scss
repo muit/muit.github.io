@@ -4,6 +4,7 @@
 .post {
   width: 100%;
   max-width: $max-width;
+  min-width: 0;
   text-align: left;
   padding: 20px;
   margin: 20px auto;
@@ -42,6 +43,8 @@
 
   &-content {
     margin-top: 30px;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-family: Libron, -apple-system, BlinkMacSystemFont, "Roboto",
       "Segoe UI", Helvetica, Arial, sans-serif;
 
