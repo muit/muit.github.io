@@ -333,8 +333,9 @@ For `ForEach` the decoder is a small part of the cost, so SIMD does not change m
 |**ForEachTrue (AVX2)**|30.50x|9.23x|16.01x|18.95x|16.36x|450.80x|
 |**ForEachFalse (None)**|260.13x|9.74x|13.53x|10.51x|5.74x|25.02x|
 |**ForEachFalse (AVX2)**|259.54x|16.59x|18.90x|15.45x|8.86x|25.13x|
-|At every mixed density the visitors are **6-20x** faster than the API they replace, **~30x** when everything is set, and **~400x** when there is nothing to visit.|||||||
-|A *byte-per-value* array stays at **1.7-2.1x**, so the win comes from walking the words once and skipping what you don't need, not from packing bits.|||||||
+
+At every mixed density the visitors are **6-20x** faster than the API they replace, **~30x** when everything is set, and **~400x** when there is nothing to visit.
+A *byte-per-value* array stays at **1.7-2.1x**, so the win comes from walking the words once and skipping what you don't need, not from packing bits.
 
 Consider having a look at *Pipe*.
 It would be incredibly helpful to get your ideas, feedback and/or contributions!
