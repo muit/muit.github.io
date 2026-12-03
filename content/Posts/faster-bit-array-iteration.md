@@ -337,7 +337,7 @@ For `ForEach` the decoder is a small part of the cost, so SIMD does not change m
 At every mixed density the visitors are **6-20x** faster than the API they replace, **~30x** when everything is set, and **~400x** when there is nothing to visit.
 A *byte-per-value* array stays at **1.7-2.1x**, so the win comes from walking the words once and skipping what you don't need, not from packing bits.
 
-Consider having a look at *Pipe*.
+Consider having a look at [Pipe](https://github.com/piperift/pipe).
 It would be incredibly helpful to get your ideas, feedback and/or contributions!
 
-Source code at *PipeContainers.h*.
+Source code at [PipeContainers.h](https://github.com/PipeRift/pipe/blob/main/Include/PipeContainers.h|PipeContainers.h).
