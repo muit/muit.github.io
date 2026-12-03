@@ -321,8 +321,8 @@ For `ForEach` the decoder is a small part of the cost, so SIMD does not change m
 
 ## Final Results
 
-|original speed|100%|80%|60%|40%|20%|0%|
-|--------------|---:|--:|--:|--:|--:|-:|
+|Method / Density|100%|80%|60%|40%|20%|0%|
+|----------------|---:|--:|--:|--:|--:|-:|
 |**BitArray (original)**|1.00x|1.00x|1.00x|1.00x|1.00x|1.00x|
 |**std::vector\<bool\>**|1.78x|1.52x|1.43x|1.37x|1.36x|1.54x|
 |**TArray\<bool\>**|7.90x|2.16x|1.75x|1.74x|2.23x|6.57x|
