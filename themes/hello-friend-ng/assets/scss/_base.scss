@@ -240,6 +240,20 @@ code {
   }
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  code {
+    font-size: inherit;
+    padding: 0.06em 0.25em;
+    margin: 0 0.08em;
+    border-radius: 0.2em;
+  }
+}
+
 pre {
   [data-theme=dark] & {
     background-color: $dark-background-code !important;
