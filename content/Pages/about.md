@@ -5,12 +5,12 @@ aliases:
 - about-me
 - contact
 author: null
-  name: Muit
+  name: Miguel Fernandez Arce
 ---
 
 Hi!
 
-I'm Miguel, also known as Muit.<br>
+I'm Miguel, also known as muit.<br>
 Game programmer & voice actor.
 
 The majority of my work in videogames is centered around the design and implementation of videogame systems and tools in C++. If you like to code, stick around and have a look at my [posts](/posts)!

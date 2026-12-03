@@ -62,7 +62,7 @@ Therefore the example would become:
 \[A B C D\] -> \[A - C D\] -> \[A D C -\]
 
 This scales as well when we want to remove more than one elements.
-E.g: 
+E.g:
 Removing A B. \[A B C D E\] -> \[- - C D E\] -> \[D E C - -\]
 Removing B C. \[A B C D E\] -> \[A - - D E\] -> \[A D E - -\]
 
@@ -81,7 +81,7 @@ If we had the array \[1, 3, 5, 8, 18\], we would search for 3 by checking the mi
 This method produces a complexity of O(LogN) for search, which is less than that of iterating the array that is O(N).
 In short, it is obviously faster than iterating the array in most scenarios, but it is a surprise to many, that it is also faster in certain scenarios than hashmaps and sets.
 
-This is because hash containers usually have a more fractured memory design made out of blocks which reduces  the probability of cache hits. They also require hashing the element, which 
+This is because hash containers usually have a more fractured memory design made out of blocks which reduces  the probability of cache hits. They also require hashing the element, which
 
 It is quite specific to meet all those conditions, but, at least in my case, it is useful way more often than what I originally expected.
 

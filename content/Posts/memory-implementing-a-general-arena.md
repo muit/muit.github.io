@@ -11,8 +11,8 @@ Now that we have learned about [arenas and allocators](memory-allocators-and-are
 
 ## Best Fit Arena
 
-You see, for the last couple of months, I've been updating [RiftCore](https://github.com/PipeRift/rift-core) with new features.
-**RiftCore** is a cross-platform framework I use for C++ projects, and it lacked some memory management.
+You see, for the last couple of months, I've been updating [Pipe](https://github.com/PipeRift/pipe) with new features.
+**Pipe** is a cross-platform framework I use for C++ projects, and it lacked some memory management.
 
 So the time came to design a general-purpose arena!
 
@@ -29,7 +29,7 @@ As such, it has to be able to:
 * Use (and reuse) all space available
 * Minimize fragmentation
 
-In RiftCore, Arenas always carry the `size` of the pointer in their `Free()` function.
+In Pipe, Arenas always carry the `size` of the pointer in their `Free()` function.
 This opens the door to some optimizations, but, don't worry, the BestFitArena can be adapted to avoid this pattern.
 
 ## Implementation

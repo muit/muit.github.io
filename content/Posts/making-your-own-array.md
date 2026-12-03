@@ -192,7 +192,7 @@ This is why, in this design, many operations the array does (like adding or remo
 
 You can add, remove, swap or sort many at once. This can provide a substantial performance benefit, while also simplifying the user code.
 
-This can be done by providing another span or array to the function, or a range of indexes or iterators:
+This can be done by providing a view or another array to the function, or a range of indexes or iterators:
 
 ````cpp
 // Some examples of bulk operations in InlineArray:
@@ -204,7 +204,7 @@ i32 Remove(const IArray<i32>& indices, bool shouldShrink = true);
 
 ## Final Notes
 
-For anyone interested in taking a look at the full implementation, you can find it **[here (PipeArrays.h)](https://github.com/PipeRift/pipe/blob/feature/custom-arrays/Include/Pipe/PipeArrays.h)** along with the library (**[Pipe](https://github.com/PipeRift/pipe)**).
+For anyone interested in taking a look at the full implementation, you can find it **[here (PipeArrays.h)](https://github.com/PipeRift/pipe/blob/main/Include/PipeArrays.h)** along with the library (**[Pipe](https://github.com/PipeRift/pipe)**).
 
 I am sure I also forgot important details or didn't explain something correctly, so feel free to leave a comment and feedback, and if you happened to like it, let me know! I don't write often, but your encouragement will help :)
 

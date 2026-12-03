@@ -6,7 +6,7 @@ aliases:
 - voice-acting
 - doblaje
 author:
-  name: Muit
+  name: Miguel Fernandez Arce
 ---
 
 ## Demos
