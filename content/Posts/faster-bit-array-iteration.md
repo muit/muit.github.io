@@ -15,7 +15,7 @@ It is a fun challenge! (Just like it is also a great distraction from what I sho
 
 # How to benchmark it
 
-So I measured it. Each benchmark runs a million entries, with progressive density from 0 to 100% (meaning N% of the bits are set to true randomly). Also, callbacks are prevented from being optimized of vectorized by the compiler to make it more fair.
+So I measured it. Each benchmark runs a million entries, with progressive density from 0 to 100% (meaning N% of the bits are set to true randomly). Also, callbacks are prevented from being optimized or vectorized by the compiler to make it more fair.
 
 I first ran benchmarks this way for `BitArray::FindNext`, `std::vector<bool>` and `TArray<bool>` (to compare performance against 1byte per bool):
 
@@ -210,6 +210,8 @@ inline i32 DecodeChunkPacked(u64 chunk, u8* out)
 ````
 
 ### Unpack with SIMD
+
+AVX2 unpack function:
 
 ````cpp
 #if P_SIMD_X64_AVX2_NATIVE
