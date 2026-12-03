@@ -17,11 +17,7 @@ markup:
     renderer:
       unsafe: true
   highlight:
-    codeFences: true
-    style: "monokai"
-    lineNoStart: 1
-    lineNos: false
-    lineNumbersInTable: false
+    codeFences: false
 
 menu:
   main:

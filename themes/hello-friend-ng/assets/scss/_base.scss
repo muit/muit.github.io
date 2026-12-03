@@ -221,22 +221,22 @@ code {
   border-radius: 5px;
   font-size: 0.95rem;
   // Default
-  background: $light-background-secondary;
+  background: $light-background-code;
 
   @media (prefers-color-scheme: dark) {
-    background: $dark-background-secondary;
+    background: $dark-background-code;
   }
 
   @media (prefers-color-scheme: light) {
-    background: $light-background-secondary;
+    background: $light-background-code;
   }
 
   [data-theme=dark] & {
-    background: $dark-background-secondary;
+    background: $dark-background-code;
   }
 
   [data-theme=light] & {
-    background: $light-background-secondary;
+    background: $light-background-code;
   }
 }
 
@@ -246,7 +246,7 @@ pre {
   }
 
   [data-theme=light] & {
-    background-color: $light-background-secondary;
+    background-color: $light-background-code !important;
   }
 
   padding: 10px 10px 10px 20px;
@@ -264,24 +264,6 @@ pre {
     margin: 0;
     padding: 0;
     font-size: inherit;
-    // Default
-    color: #ccc;
-
-    @media (prefers-color-scheme: dark) {
-      color: inherit;
-    }
-  
-    @media (prefers-color-scheme: light) {
-      color: #ccc;
-    }
-  
-    [data-theme=dark] & {
-      color: inherit;
-    }
-  
-    [data-theme=light] & {
-      color: #ccc;
-    }
   }
 }
 
@@ -444,7 +426,7 @@ hr {
   background-position: center center;
 }
 
-// Prism JS Additionals
+// Syntax highlighting
 .highlight {
   margin: 10px auto;
 }
