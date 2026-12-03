@@ -42,6 +42,10 @@
 
     li {
       margin: 0 12px;
+
+      &.active > a {
+        font-weight: 700;
+      }
     }
 
     @media #{$media-size-phone} {

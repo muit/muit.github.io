@@ -204,11 +204,11 @@ em, i, strong {
   }
 
   [data-theme=dark] & {
-    color: white;
+    color: $dark-color-variant;
   }
 
   [data-theme=light] & {
-    color: black;
+    color: $light-color-variant;
   }
 }
 
@@ -242,7 +242,7 @@ code {
 
 pre {
   [data-theme=dark] & {
-    background-color: $dark-background-secondary;
+    background-color: $dark-background-code !important;
   }
 
   [data-theme=light] & {
@@ -259,7 +259,7 @@ pre {
     word-wrap: break-word;
   }
 
-  > .code {
+  code {
     background: none !important;
     margin: 0;
     padding: 0;

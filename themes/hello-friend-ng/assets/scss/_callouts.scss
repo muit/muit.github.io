@@ -1,0 +1,134 @@
+.callout {
+  --callout-color: #7aa2f7;
+  --callout-accent: var(--callout-color);
+  margin: 30px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--callout-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--callout-color) 12%, transparent);
+
+  &-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--callout-accent);
+    margin-bottom: 8px;
+  }
+
+  &-title-text {
+    min-width: 0;
+  }
+
+  &-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  &-chevron {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+  }
+
+  > summary.callout-title {
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] > summary .callout-chevron {
+    transform: rotate(45deg);
+  }
+
+  &:not([open]) > summary.callout-title {
+    margin-bottom: 0;
+  }
+
+  &-content {
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &.callout-note {
+    --callout-color: #7aa2f7;
+  }
+
+  &.callout-tip,
+  &.callout-success,
+  &.callout-check,
+  &.callout-done,
+  &.callout-goal {
+    --callout-color: #9ece6a;
+  }
+
+  &.callout-info,
+  &.callout-abstract,
+  &.callout-summary,
+  &.callout-tldr,
+  &.callout-code,
+  &.callout-notify {
+    --callout-color: #7dcfff;
+  }
+
+  &.callout-warning,
+  &.callout-caution,
+  &.callout-attention,
+  &.callout-idea {
+    --callout-color: #e0af68;
+  }
+
+  &.callout-important,
+  &.callout-danger,
+  &.callout-error,
+  &.callout-bug,
+  &.callout-failure,
+  &.callout-fail,
+  &.callout-missing {
+    --callout-color: #f7768e;
+  }
+
+  &.callout-question,
+  &.callout-help,
+  &.callout-faq,
+  &.callout-example,
+  &.callout-experiment {
+    --callout-color: #bb9af7;
+  }
+
+  &.callout-quote,
+  &.callout-cite,
+  &.callout-memo {
+    --callout-color: #a9a9b3;
+  }
+
+  &.callout-todo,
+  &.callout-task,
+  &.callout-conclusion {
+    --callout-color: #7aa2f7;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .callout {
+    --callout-accent: color-mix(in srgb, var(--callout-color) 65%, #000);
+  }
+}
+
+[data-theme=light] .callout {
+  --callout-accent: color-mix(in srgb, var(--callout-color) 65%, #000);
+}

@@ -42,6 +42,18 @@
 
   &-content {
     margin-top: 30px;
+    font-family: Libron, -apple-system, BlinkMacSystemFont, "Roboto",
+      "Segoe UI", Helvetica, Arial, sans-serif;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: FiraCode, -apple-system, BlinkMacSystemFont, "Roboto",
+        "Segoe UI", Helvetica, Arial, sans-serif;
+    }
   }
 
   &-cover {

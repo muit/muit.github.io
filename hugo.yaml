@@ -1,9 +1,9 @@
-PygmentsCodeFences: true
-PygmentsStyle: "monokai"
 baseurl: "https://muit.dev"
 locale: "en-us"
-paginate: 10
 theme: "hello-friend-ng"
+
+pagination:
+  pagerSize: 10
 readOtherPosts: "Read other posts"
 
 title: "Miguel Fernández Arce"
@@ -17,6 +17,8 @@ markup:
     renderer:
       unsafe: true
   highlight:
+    codeFences: true
+    style: "monokai"
     lineNoStart: 1
     lineNos: false
     lineNumbersInTable: false

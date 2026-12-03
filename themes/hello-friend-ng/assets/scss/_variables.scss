@@ -1,9 +1,9 @@
 @charset "UTF-8";
 
 /* Light theme color */
-$light-background: #fff;
+$light-background: #e0dfde;
 $light-background-secondary: #eaeaea;
-$light-background-header: #fafafa;
+$light-background-header: #e8e7e6;
 $light-color: #222;
 $light-color-variant: black;
 $light-color-secondary: #999;
@@ -11,11 +11,12 @@ $light-border-color: #dcdcdc;
 $light-table-color: #dcdcdc;
 
 /* Dark theme colors */
-$dark-background: #232425;
+$dark-background: #1f2021;
 $dark-background-secondary: #3b3d42;
-$dark-background-header: #1b1c1d;
+$dark-background-code: #1c1d1e;
+$dark-background-header: #171819;
 $dark-color: #a9a9b3;
-$dark-color-variant: white;
+$dark-color-variant: #d0d0d8;
 $dark-color-secondary: #b3b3bd;
 $dark-border-color: #4e4e57;
 $dark-table-color: #4e4e57;

@@ -2,9 +2,22 @@
     <ul class="menu__inner">
         {{- $currentPage := . -}}
         {{ range sort .Site.Menus.main ".Weight" -}}
+            {{ $href := .URL | relLangURL }}
+            {{ if .Params.unlocalized }}{{ $href = .URL | relURL }}{{ end }}
+            {{ $parsed := urls.Parse $href }}
+            {{ $currentPath := strings.TrimSuffix "/" $currentPage.RelPermalink }}
+            {{ $menuPath := strings.TrimSuffix "/" $href }}
+            {{ $active := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }}
+            {{ if not $parsed.IsAbs }}
+                {{ if $menuPath }}
+                    {{ $active = or $active (eq $currentPath $menuPath) (strings.HasPrefix (printf "%s/" $currentPath) (printf "%s/" $menuPath)) }}
+                {{ else }}
+                    {{ $active = or $active (eq $currentPath "") }}
+                {{ end }}
+            {{ end }}
             {{ if .HasChildren }}
                 <ul class="submenu">
-                    <li class="dropdown">
+                    <li class="dropdown{{ if $active }} active{{ end }}">
                     <a href="javascript:void(0)" class="dropbtn">{{ .Name }}</a>
                     <div class="dropdown-content">
                     {{ range .Children }}
@@ -18,12 +31,8 @@
                     </li>
                 </ul>
             {{ else }}
-                <li>
-                    {{ if .Params.unlocalized }}
-                        <a href="{{ .URL | relURL }}">{{ .Name }}</a>
-                    {{ else }}
-                        <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
-                    {{ end }}
+                <li{{ if $active }} class="active"{{ end }}>
+                    <a href="{{ $href }}">{{ .Name }}</a>
                 </li>
             {{ end }}
         {{- end }}
