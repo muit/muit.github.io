@@ -1,6 +1,7 @@
 ---
 title: About
 date: 2026-12-03
+autoHideMenu: false
 aliases:
 - about-me
 - contact

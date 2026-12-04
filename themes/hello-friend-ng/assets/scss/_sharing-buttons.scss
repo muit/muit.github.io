@@ -3,6 +3,10 @@
   flex-wrap: wrap;
   justify-content: space-between;
 
+  .share-native[hidden] {
+    display: none;
+  }
+
   .resp-sharing-button__icon,
   .resp-sharing-button__link {
     display: inline-block;

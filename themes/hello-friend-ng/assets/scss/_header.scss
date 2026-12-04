@@ -4,8 +4,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  padding: 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 64px;
+  padding: 0 20px;
+  will-change: transform;
+
+  @media #{$media-size-phone} {
+    height: 48px;
+  }
   // Default
   background: $light-background-header;
 
