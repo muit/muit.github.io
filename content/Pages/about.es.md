@@ -11,8 +11,8 @@ autoHideMenu: false
 
 Hola!
 
-Soy Miguel, también conocido como Muit.<br>
-Programador de videojuegos y actor de doblaje.
+Soy Miguel, también conocido como Muit.  
+Programador de sistemas de videojuegos.
 
 La mayoría de mi trabajo en videojuegos se centra en el diseño e implementación de sistemas de juego y herramientas en C++. Si te gusta programar, echale un ojo a mis [posts](/posts)!
 
