@@ -7,6 +7,7 @@ aliases:
 - doblaje
 author:
   name: Miguel Fernandez Arce
+autoHideMenu: false
 ---
 
 ## Demos
