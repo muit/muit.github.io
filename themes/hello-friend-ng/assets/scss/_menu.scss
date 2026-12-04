@@ -90,6 +90,9 @@
 
 
 .submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   background: $light-background-header;
 
   @media (prefers-color-scheme: dark) {
