@@ -209,9 +209,9 @@ inline i32 DecodeChunkPacked(u64 chunk, u8* out)
 }
 ````
 
-### Unpack with SIMD
+### Decode with SIMD
 
-AVX2 unpack function:
+AVX2 decode function:
 
 ````cpp
 #if P_SIMD_X64_AVX2_NATIVE
