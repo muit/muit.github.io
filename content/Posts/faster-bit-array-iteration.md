@@ -324,15 +324,15 @@ For `ForEach` the decoder is a small part of the cost, so SIMD does not change m
 |Method / Density|100%|80%|60%|40%|20%|0%|
 |----------------|---:|--:|--:|--:|--:|-:|
 |**BitArray (original)**|1.00x|1.00x|1.00x|1.00x|1.00x|1.00x|
+|**TArray\<bool\>**<br>*(1 byte per bool)*|7.90x|2.16x|1.75x|1.74x|2.23x|6.57x|
 |**std::vector\<bool\>**|1.78x|1.52x|1.43x|1.37x|1.36x|1.54x|
-|**TArray\<bool\>**|7.90x|2.16x|1.75x|1.74x|2.23x|6.57x|
 |**per-bit**|3.99x|1.83x|1.51x|1.49x|1.78x|3.51x|
 |**ForEach (None)**|28.09x|5.56x|8.39x|8.26x|5.49x|25.95x|
 |**ForEach (AVX2)**|28.72x|7.31x|10.51x|10.74x|7.08x|26.24x|
 |**ForEachTrue (None)**|28.77x|6.67x|11.32x|13.41x|10.97x|449.11x|
-|**ForEachTrue (AVX2)**|30.50x|9.23x|16.01x|18.95x|16.36x|450.80x|
-|**ForEachFalse (None)**|260.13x|9.74x|13.53x|10.51x|5.74x|25.02x|
-|**ForEachFalse (AVX2)**|259.54x|16.59x|18.90x|15.45x|8.86x|25.13x|
+|**ForEachTrue (AVX2)**|30.50x|9.23x|16.01x|**18.95x**|**16.36x**|**450.80x**|
+|**ForEachFalse (None)**|**260.13x**|9.74x|13.53x|10.51x|5.74x|25.02x|
+|**ForEachFalse (AVX2)**|259.54x|**16.59x**|**18.90x**|15.45x|8.86x|25.13x|
 
 At every mixed density the visitors are **6-20x** faster than the API they replace, **~30x** when everything is set, and **~400x** when there is nothing to visit.
 A *byte-per-value* array stays at **1.7-2.1x**, so the win comes from walking the words once and skipping what you don't need, not from packing bits.
@@ -341,3 +341,29 @@ Consider having a look at [Pipe](https://github.com/piperift/pipe).
 It would be incredibly helpful to get your ideas, feedback and/or contributions!
 
 Source code at [PipeContainers.h](https://github.com/PipeRift/pipe/blob/main/Include/PipeContainers.h|PipeContainers.h).
+
+## FAQ
+
+### What about std::bitset?
+
+`std::bitset` doesn't have an standard way to be iterated, so one approach is to iterate indices and check just like we did with `BitArray` before:
+
+````cpp
+for (size_t i = 0; i < bitSet.size(); ++i)
+{
+    if (bitSet.test(i))
+    {
+        ...
+    }
+}
+````
+
+As such, the results are just slightly over std::vector\<bool\> and far from the optimized iteration from this post:
+
+|Method \ Density|100%|80%|60%|40%|20%|0%|
+|----------------|----|---|---|---|---|--|
+|**std::bitset**|**2.6x**|**1.8x**|**1.5x**|**1.4x**|**1.9x**|**3.2x**|
+|std::vector\<bool\>|1.5x|1.5x|1.4x|1.3x|1.5x|1.6x|
+|TArray\<bool\><br>*(1 byte per bool)*|7.1x|2.1x|1.7x|1.8x|2.5x|6.5x|
+|BitArray::ForEach|27.6x|**9.0x**|13.8x|13.8x|9.1x|27.1x|
+|BitArray::ForEachTrue|**28.3x**|8.4x|**16.0x**|**19.7x**|**13.8x**|**450.7x**|
